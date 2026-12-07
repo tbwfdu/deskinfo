@@ -1,0 +1,44 @@
+<!--
+  Workspace ONE UEM > Resources > Profiles > Add > macOS > Device > Custom Settings.
+  Paste everything below this comment. Every key set here is forced (greyed out in the app).
+  Remove keys you want users to control. customFields values use WS1 lookup values, which
+  WS1 substitutes per device before delivery. ASSUMPTION: confirm the exact lookup names
+  in your console's "Insert Lookup Value" list.
+-->
+<dict>
+    <key>PayloadType</key>
+    <string>net.dropbearlabs.DeskInfo</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+    <key>PayloadIdentifier</key>
+    <string>net.dropbearlabs.DeskInfo.settings</string>
+    <key>PayloadUUID</key>
+    <string>57FDFAA2-43EA-452F-B118-3DCB48D1FD6A</string>
+    <key>PayloadEnabled</key>
+    <true/>
+    <key>PayloadDisplayName</key>
+    <string>DeskInfo Settings</string>
+
+    <key>template</key>
+    <string>Host Name:\t%computer_name%\nUser:\t%user%\nSerial:\t%serial%\nAsset Tag:\t%asset_tag%\nOS:\t%os%\nIP Address:\t%primary_ip%\nSupport:\t%support_contact%</string>
+    <key>customFields</key>
+    <dict>
+        <key>asset_tag</key>
+        <string>{DeviceAssetNumber}</string>
+        <key>support_contact</key>
+        <string>[Service desk phone or URL]</string>
+    </dict>
+
+    <key>position</key>
+    <string>bottomRight</string>
+    <key>fontSize</key>
+    <real>12</real>
+    <key>panelStyle</key>
+    <string>glass</string>
+    <key>refreshInterval</key>
+    <real>300</real>
+    <key>allowUserSettings</key>
+    <false/>
+    <key>showMenuBarIcon</key>
+    <true/>
+</dict>
