@@ -74,3 +74,10 @@ gh release create v1.0.0 dist/DeskInfo-1.0.0.zip dist/DeskInfo-1.0.0.dmg dist/SH
 ```
 
 Create the release only after the PR is merged and the artifacts exist.
+
+## Build and package result (run over SSH, after the sandbox session)
+
+- swift build via scripts/build-app.sh (UNIVERSAL=1): succeeded, universal (x86_64 and arm64), version 1.0.0.
+- Developer ID signing: failed with errSecInternalComponent (signing key not unlocked in an SSH session). Run the signed build in your own Terminal with the command in section 3.
+- Packages made from an ad hoc signed build: dist/DeskInfo-1.0.0-unsigned.zip and dist/DeskInfo-1.0.0-unsigned.dmg, checksums in dist/SHA256SUMS.txt. Replace them with the Developer ID signed versions before releasing.
+- Screenshots and recording: still not done (need the Mac screen).
