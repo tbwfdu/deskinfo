@@ -5,7 +5,7 @@ CPU, memory, disk and more) on your Mac desktop, in the style of Windows BGInfo.
 above the wallpaper and below your Finder icons, ignores clicks, and appears on every display
 and every Space. It refreshes on a timer, on network changes, on wake and on user switch.
 
-![DeskInfo overlay on a clean desktop](docs/screenshots/001-overlay.png)
+<!-- Add after taking the screenshot: ![DeskInfo overlay on a clean desktop](docs/screenshots/001-overlay.png) -->
 
 ## Who it is for
 
@@ -175,8 +175,8 @@ defaults write net.dropbearlabs.DeskInfo backgroundOpacity -float 0.4
    credentials: `xcrun notarytool store-credentials deskinfo-notary`.
 2. Build the package:
    ```bash
-   SIGN_ID="Developer ID Application: [Org] ([TEAMID])" \
-   INSTALLER_ID="Developer ID Installer: [Org] ([TEAMID])" \
+   SIGN_ID="Developer ID Application: Peter Lindley (ZV33P8H324)" \
+   INSTALLER_ID="Developer ID Installer: Peter Lindley (ZV33P8H324)" \
    NOTARY_PROFILE=deskinfo-notary \
    UNIVERSAL=1 ./scripts/build-app.sh
    ```
