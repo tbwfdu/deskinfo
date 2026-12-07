@@ -1,12 +1,44 @@
 # DeskInfo
 
-A BGInfo-style desktop overlay for macOS 13+. It draws system information in a transparent,
-click-through window that sits above the wallpaper and below Finder's desktop icons, on every
-display and every Space. It refreshes on a timer, on network changes, on wake and on user switch.
+DeskInfo draws live system information (computer name, user, OS, serial number, IP address,
+CPU, memory, disk and more) on your Mac desktop, in the style of Windows BGInfo. The text sits
+above the wallpaper and below your Finder icons, ignores clicks, and appears on every display
+and every Space. It refreshes on a timer, on network changes, on wake and on user switch.
 
-> Status: compiles with `swiftc` against the macOS 27 SDK (deployment target 13). Not yet checked
-> visually, and `swift build` could not be run in the sandbox this was written in, so run it once
-> on a normal shell.
+![DeskInfo overlay on a clean desktop](docs/screenshots/001-overlay.png)
+
+## Who it is for
+
+- IT admins who want a support-friendly overlay (host name, serial, IP, asset tag) on managed
+  Macs, configured through Workspace ONE UEM or another MDM.
+- Anyone who wants a customisable system information display on their own desktop.
+
+## Requirements
+
+- macOS 13 (Ventura) or later. Liquid Glass styling is used on macOS 26 and later; older
+  versions fall back to system materials.
+- To build from source: Xcode 15 or later, or matching Command Line Tools.
+
+## Install
+
+1. Download `DeskInfo-<version>.zip` (or `.dmg`) from the Releases page of this repository.
+2. Open it and drag `DeskInfo.app` to `/Applications`.
+3. Open DeskInfo. If macOS warns that the app is from an unidentified developer, right-click the
+   app, choose Open, then confirm. Builds that are not notarised need this once.
+
+For managed fleets, see "Deploying with Workspace ONE UEM" below.
+
+## First-time setup
+
+1. Open DeskInfo. It has no Dock icon; look for its icon in the menu bar.
+2. The overlay appears at the top right of each display with a default set of lines.
+3. Click the menu bar icon, then Settings, to change the lines, appearance and position.
+4. Turn on "Launch at login" on the General page if you want it to start automatically.
+
+## How to use it
+
+Use the menu bar popover to switch the overlay on or off, refresh, copy the information to the
+clipboard or open Settings. The sections below describe what Settings offers.
 
 ## Menu bar and settings
 
@@ -27,7 +59,8 @@ later. On macOS 13 to 15 the same surfaces fall back to system materials.
 
 ## Build and run
 
-Requires Xcode 15+ or matching Command Line Tools.
+Requires Xcode 15+ or matching Command Line Tools. Build outputs go to `build/` (app bundle) and
+are not committed. The release artifacts described in `READINESS_REPORT.md` go to `dist/`.
 
 ```bash
 # Quick dev loop (no bundle, so no login item; settings live under the "DeskInfo" domain)
@@ -164,3 +197,10 @@ app enforces a single instance, so the agent and the in-app login item can coexi
 - No Wi-Fi SSID token. Reading the SSID on macOS 14+ needs Location Services consent.
 - `%mac%` reports what the interface currently uses, which may be a private Wi-Fi address.
 - macOS marketing names are mapped up to 26 (Tahoe); later versions show the number only.
+
+## Support and license
+
+Report problems or ask questions by opening an issue on the GitHub repository `tbwfdu/deskinfo`.
+
+License: no license file is present in this repository yet, so no reuse rights are granted. Add a
+`LICENSE` file before publishing broadly.
