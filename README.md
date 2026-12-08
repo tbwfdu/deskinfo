@@ -5,7 +5,7 @@ CPU, memory, disk and more) on your Mac desktop, in the style of Windows BGInfo.
 above the wallpaper and below your Finder icons, ignores clicks, and appears on every display
 and every Space. It refreshes on a timer, on network changes, on wake and on user switch.
 
-<!-- Add after taking the screenshot: ![DeskInfo overlay on a clean desktop](docs/screenshots/001-overlay.png) -->
+![DeskInfo overlay on a clean desktop](docs/screenshots/001-overlay.png)
 
 ## Who it is for
 
@@ -34,6 +34,22 @@ For managed fleets, see "Deploying with Workspace ONE UEM" below.
 2. The overlay appears at the top right of each display with a default set of lines.
 3. Click the menu bar icon, then Settings, to change the lines, appearance and position.
 4. Turn on "Launch at login" on the General page if you want it to start automatically.
+
+## Screenshots
+
+The menu bar menu: show or hide the overlay, refresh, copy the information and open Settings.
+
+<img src="docs/screenshots/002-popover.png" width="520" alt="DeskInfo menu bar menu">
+
+Settings, Content: choose, reorder and edit the lines. A live preview sits above the list.
+
+<img src="docs/screenshots/003-settings-content.png" width="620" alt="DeskInfo settings, Content page">
+
+Settings, Appearance: fonts, colours, shadows and panel style.
+
+<img src="docs/screenshots/004-settings-appearance.png" width="620" alt="DeskInfo settings, Appearance page">
+
+(The screenshots use example values only.)
 
 ## How to use it
 
