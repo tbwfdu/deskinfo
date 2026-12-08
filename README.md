@@ -218,5 +218,4 @@ app enforces a single instance, so the agent and the in-app login item can coexi
 
 Report problems or ask questions by opening an issue on the GitHub repository `tbwfdu/deskinfo`.
 
-License: no license file is present in this repository yet, so no reuse rights are granted. Add a
-`LICENSE` file before publishing broadly.
+DeskInfo is released under the [MIT License](LICENSE).
